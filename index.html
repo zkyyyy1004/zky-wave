@@ -40,8 +40,8 @@ input[type=range]{width:100%;height:32px;accent-color:var(--hot);margin:0}
 <p class="soft" id="note">지금은 예시 소리예요. 파형을 끌면 자리를 옮길 수 있어요.</p>
 </section>
 <style>
-form{display:grid;gap:14px}
-form>div{background:var(--panel);border-radius:14px;padding:16px;display:grid;gap:10px}form h2{margin:0}
+form,.col{display:grid;gap:14px;align-content:start}
+.card{background:var(--panel);border-radius:14px;padding:16px;display:grid;gap:10px}form h2{margin:0}
 .file{display:block;border-style:dashed;overflow-wrap:anywhere}.file input{position:absolute;opacity:0;width:1px;height:1px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;margin:0;padding:0}
@@ -52,16 +52,26 @@ form>div{background:var(--panel);border-radius:14px;padding:16px;display:grid;ga
 #combo button{width:44px;padding:0;border-radius:50%;border:2px solid var(--line)}
 .sl{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:8px}
 input[type=color]{width:56px;height:44px;padding:3px;border:1px solid var(--line);border-radius:10px;background:none}
+@media(min-width:1280px){
+  main{max-width:none;grid-template-columns:minmax(0,1fr) auto;padding:14px 20px 16px;gap:10px 20px}
+  form{grid-template-columns:clamp(390px,26vw,470px) clamp(300px,20vw,360px)}form,.col{gap:12px}
+  .card{padding:12px 14px;gap:8px}.card .pick{gap:6px}
+  #style{grid-template-columns:repeat(3,1fr)}#style label{min-height:38px;padding:3px 6px;gap:6px;font-size:14px}#style canvas{width:42px;height:28px}
+  #style p{font-size:13px;line-height:1.3}.card input[type=range]{height:26px}.sl{gap:6px}
+  #f .file{min-height:40px;padding:8px 12px}#cv{max-height:calc(100vh - 230px)}
+}
 progress{width:100%;height:12px;accent-color:var(--hot)}
 </style>
 <form id="f">
-<div><h2>노래와 배경</h2>
+<div class="col"><div class="card"><h2>노래와 배경</h2>
 <label class="file"><span id="songName">노래 파일 고르기</span><input id="song" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg"></label>
 <label class="file"><span id="bgName">배경 사진이나 영상 고르기</span><input id="bg" type="file" accept="image/*,video/*"></label>
 <div class="row"><label class="row">배경색 <input id="bgc" type="color" value="#2b2b33"></label><label class="row" style="min-height:44px;gap:8px"><input id="noback" type="checkbox" style="width:22px;height:22px;accent-color:var(--hot)">투명 배경</label><label class="row" id="kindRow" hidden>파일 <select id="kind" style="min-height:44px;font:inherit;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><option value="mov">캡컷용 MOV</option><option value="webm">OBS용 WebM</option></select></label><button type="button" id="black">검정 배경</button><button type="button" id="green">초록 배경</button><button type="button" id="nobg" hidden>배경 빼기</button></div>
 <p class="soft">투명 배경은 파형과 노래만 저장돼요. 캡컷에는 MOV, OBS에는 WebM을 쓰세요. MOV는 한 곡에 4GB 안팎까지 커져요. 빛 번짐을 낮추면 작아져요.</p></div>
-<div><h2>파형</h2>
+<div class="card"><h2>모양</h2>
 <fieldset class="pick" id="style" aria-label="모양"><p class="soft">동그란 모양</p><label><input type="radio" name="style" value="rings">겹고리</label><label><input type="radio" name="style" value="rays">햇살</label><label><input type="radio" name="style" value="disc">재생 링</label><label><input type="radio" name="style" value="orb">젤리 구슬</label><label><input type="radio" name="style" value="petal">꽃잎</label><label><input type="radio" name="style" value="halo">빛 고리</label><label><input type="radio" name="style" value="dust">별가루</label><label><input type="radio" name="style" value="ring">동그라미</label><label><input type="radio" name="style" value="blob">둥근 물결</label><p class="soft">가로 모양</p><label><input type="radio" name="style" value="silk">실크 선</label><label><input type="radio" name="style" value="aurora">오로라</label><label><input type="radio" name="style" value="pill">말랑 알약</label><label><input type="radio" name="style" value="bars" checked>막대</label><label><input type="radio" name="style" value="mirror">위아래 막대</label><label><input type="radio" name="style" value="blocks">블록</label><label><input type="radio" name="style" value="dots">점</label><label><input type="radio" name="style" value="hill">산</label><label><input type="radio" name="style" value="ribbon">리본</label><label><input type="radio" name="style" value="whole">곡 전체 파형</label></fieldset>
+</div></div>
+<div class="col"><div class="card"><h2>색과 크기</h2>
 <div class="row" id="combo" style="gap:4px" role="group" aria-label="색 조합"></div>
 <div class="row"><label class="row">파형 색 <input id="col" type="color" value="#ffd3df"></label><label class="row" style="min-height:44px"><input id="mix" type="checkbox" style="width:22px;height:22px;accent-color:var(--hot)">두 색 섞기</label><input id="col2" type="color" value="#ff5c93" aria-label="두 번째 파형 색" hidden></div>
 <label class="sl">투명도<span class="row" style="flex-wrap:nowrap"><input id="clear" type="range" min="0" max="95" step="1" value="0"><output id="clearOut" for="clear" style="width:3em;text-align:right">0%</output></span></label>
@@ -73,13 +83,13 @@ progress{width:100%;height:12px;accent-color:var(--hot)}
 <label class="sl">굵기<input id="th" type="range" min="0.1" max="1" step="0.05" value="0.6"></label>
 <label class="sl">좌우<input id="x" type="range" min="0" max="1" step="0.005" value="0.5"></label>
 <label class="sl">위아래<input id="y" type="range" min="0" max="1" step="0.005" value="0.6"></label></div>
-<div><h2>영상 만들기</h2>
+<div class="card"><h2>영상 만들기</h2>
 <fieldset class="pick" id="shape" aria-label="화면 방향"><label><input type="radio" name="shape" value="wide" checked>가로 1920×1080</label><label><input type="radio" name="shape" value="tall">세로 1080×1920</label></fieldset>
 <button type="button" class="go" id="make" disabled>노래를 먼저 골라 주세요</button>
 <progress id="bar" max="1" value="0" hidden aria-label="진행"></progress>
 <button type="button" id="stop" hidden>그만 만들기</button>
 <button type="button" class="go" id="save" hidden>MP4 저장</button>
-<p id="msg" role="status"></p></div>
+<p id="msg" role="status"></p></div></div>
 </form></main>
 <script src="mediabunny.js"></script>
 <script>{
